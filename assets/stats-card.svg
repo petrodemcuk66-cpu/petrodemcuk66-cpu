@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 312" width="1200" height="312" role="img" aria-label="GitHub Telemetry and Language Distribution for petrodemcuk66-cpu">
+  <defs>
+    <clipPath id="stats-clip">
+      <rect x="0.5" y="0.5" width="1199" height="311" rx="10" />
+    </clipPath>
+    <clipPath id="stacked-bar-clip">
+      <rect x="24" y="0" width="652" height="10" rx="5" />
+    </clipPath>
+    <pattern id="stats-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#161b22" stroke-width="0.9" />
+    </pattern>
+    <style>
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      @keyframes barGrow {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+      .lang-bar {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#stats-clip)">
+    <rect width="1200" height="312" fill="#0d1117" />
+    <rect width="1200" height="312" fill="url(#stats-grid)" />
+
+    <!-- Header Bar -->
+    <rect x="0" y="0" width="1200" height="44" fill="#161b22" fill-opacity="0.7" />
+    <line x1="0" y1="44" x2="1200" y2="44" stroke="#30363d" stroke-width="1" />
+    <rect x="28" y="17" width="8" height="8" rx="1.5" fill="#39d353" />
+    <text x="44" y="25" class="font-mono" font-size="11.5" font-weight="600" letter-spacing="0.9" fill="#f0f6fc">TELEMETRY // GITHUB_METRICS</text>
+    <text x="1172" y="25" text-anchor="end" class="font-mono" font-size="10" fill="#8b949e">SYNC: 2026-12-14 14:40 UTC</text>
+
+    <!-- Left 2x2 KPI Grid -->
+    <g transform="translate(28, 64)">
+      <rect width="206" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect x="0" y="16" width="3" height="24" rx="1.5" fill="#58a6ff" />
+      <g transform="translate(18, 18)"><circle cx="8" cy="8" r="2.5" fill="none" stroke="#58a6ff" stroke-width="1.5" /><line x1="1" y1="8" x2="5.5" y2="8" stroke="#58a6ff" stroke-width="1.5" /><line x1="10.5" y1="8" x2="15" y2="8" stroke="#58a6ff" stroke-width="1.5" /></g>
+      <text x="42" y="30" class="font-mono" font-size="10" font-weight="600" letter-spacing="0.8" fill="#8b949e">TOTAL COMMITS</text>
+      <text x="18" y="70" class="font-mono" font-size="28" font-weight="700" fill="#f0f6fc">74</text>
+      <text x="18" y="90" class="font-mono" font-size="10.5" fill="#8b949e">public authored</text>
+    </g>
+    <g transform="translate(246, 64)">
+      <rect width="206" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect x="0" y="16" width="3" height="24" rx="1.5" fill="#39d353" />
+      <g transform="translate(18, 18)"><polygon points="8,1.5 10,5.6 14.5,6.2 11.2,9.4 12,13.9 8,11.8 4,13.9 4.8,9.4 1.5,6.2 6,5.6" fill="none" stroke="#39d353" stroke-width="1.4" stroke-linejoin="round" /></g>
+      <text x="42" y="30" class="font-mono" font-size="10" font-weight="600" letter-spacing="0.8" fill="#8b949e">TOTAL STARS</text>
+      <text x="18" y="70" class="font-mono" font-size="28" font-weight="700" fill="#f0f6fc">4</text>
+      <text x="18" y="90" class="font-mono" font-size="10.5" fill="#8b949e">public repositories</text>
+    </g>
+    <g transform="translate(28, 180)">
+      <rect width="206" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect x="0" y="16" width="3" height="24" rx="1.5" fill="#58a6ff" />
+      <g transform="translate(18, 18)"><rect x="2.5" y="1.5" width="11" height="13" rx="1.8" fill="none" stroke="#58a6ff" stroke-width="1.4" /><line x1="5.5" y1="1.5" x2="5.5" y2="14.5" stroke="#58a6ff" stroke-width="1.2" /></g>
+      <text x="42" y="30" class="font-mono" font-size="10" font-weight="600" letter-spacing="0.8" fill="#8b949e">PUBLIC REPOS</text>
+      <text x="18" y="70" class="font-mono" font-size="28" font-weight="700" fill="#f0f6fc">15</text>
+      <text x="18" y="90" class="font-mono" font-size="10.5" fill="#8b949e">14 non-empty active</text>
+    </g>
+    <g transform="translate(246, 180)">
+      <rect width="206" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect x="0" y="16" width="3" height="24" rx="1.5" fill="#39d353" />
+      <g transform="translate(18, 18)"><polyline points="5,4 1.5,8 5,12" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><polyline points="11,4 14.5,8 11,12" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><line x1="9" y1="3" x2="7" y2="13" stroke="#39d353" stroke-width="1.3" stroke-linecap="round" /></g>
+      <text x="42" y="30" class="font-mono" font-size="10" font-weight="600" letter-spacing="0.8" fill="#8b949e">ACTIVE LANGUAGES</text>
+      <text x="18" y="70" class="font-mono" font-size="28" font-weight="700" fill="#f0f6fc">8</text>
+      <text x="18" y="90" class="font-mono" font-size="10.5" fill="#8b949e">primary: Python</text>
+    </g>
+
+    <!-- Right Language Distribution Panel -->
+    <g transform="translate(472, 64)">
+      <rect width="700" height="220" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <text x="24" y="27" class="font-mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#f0f6fc">LANGUAGE_DISTRIBUTION</text>
+      <text x="676" y="27" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">INDEXED CODE: 2.31 MB</text>
+
+      <!-- Segmented Stacked Overview Bar -->
+      <g transform="translate(0, 41)" clip-path="url(#stacked-bar-clip)">
+        <rect x="24" y="0" width="652" height="10" fill="#0d1117" />
+        <rect x="24.00" y="0" width="605.96" height="10" fill="#3572A5" /><rect x="629.96" y="0" width="25.97" height="10" fill="#e34c26" /><rect x="655.93" y="0" width="9.97" height="10" fill="#563d7c" /><rect x="665.90" y="0" width="6.76" height="10" fill="#f1e05a" /><rect x="672.66" y="0" width="3.23" height="10" fill="#f34b7d" /><rect x="675.89" y="0" width="1.50" height="10" fill="#384d54" />
+      </g>
+      <line x1="24" y1="64" x2="676" y2="64" stroke="#21262d" stroke-width="1" />
+
+      <!-- Per-Language Animated Rows -->
+      <g transform="translate(24, 78)">
+        <circle cx="5" cy="7" r="3.8" fill="#3572A5" />
+        <text x="18" y="11" class="font-sans" font-size="11.5" font-weight="500" fill="#f0f6fc">Python</text>
+        <rect x="164" y="3" width="330" height="7.5" rx="3.75" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+        <rect x="164" y="3" width="306.69" height="7.5" rx="3.75" fill="#3572A5" class="lang-bar" style="animation-delay: 0.00s;" />
+        <text x="556" y="11" text-anchor="end" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">92.9%</text>
+        <text x="652" y="11" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">2.15 MB</text>
+      </g>
+      <g transform="translate(24, 100)">
+        <circle cx="5" cy="7" r="3.8" fill="#e34c26" />
+        <text x="18" y="11" class="font-sans" font-size="11.5" font-weight="500" fill="#f0f6fc">HTML</text>
+        <rect x="164" y="3" width="330" height="7.5" rx="3.75" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+        <rect x="164" y="3" width="13.14" height="7.5" rx="3.75" fill="#e34c26" class="lang-bar" style="animation-delay: 0.08s;" />
+        <text x="556" y="11" text-anchor="end" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">4.0%</text>
+        <text x="652" y="11" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">94.2 KB</text>
+      </g>
+      <g transform="translate(24, 122)">
+        <circle cx="5" cy="7" r="3.8" fill="#563d7c" />
+        <text x="18" y="11" class="font-sans" font-size="11.5" font-weight="500" fill="#f0f6fc">CSS</text>
+        <rect x="164" y="3" width="330" height="7.5" rx="3.75" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+        <rect x="164" y="3" width="5.05" height="7.5" rx="3.75" fill="#563d7c" class="lang-bar" style="animation-delay: 0.16s;" />
+        <text x="556" y="11" text-anchor="end" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">1.5%</text>
+        <text x="652" y="11" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">36.2 KB</text>
+      </g>
+      <g transform="translate(24, 144)">
+        <circle cx="5" cy="7" r="3.8" fill="#f1e05a" />
+        <text x="18" y="11" class="font-sans" font-size="11.5" font-weight="500" fill="#f0f6fc">JavaScript</text>
+        <rect x="164" y="3" width="330" height="7.5" rx="3.75" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+        <rect x="164" y="3" width="4.0" height="7.5" rx="3.75" fill="#f1e05a" class="lang-bar" style="animation-delay: 0.24s;" />
+        <text x="556" y="11" text-anchor="end" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">1.0%</text>
+        <text x="652" y="11" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">24.5 KB</text>
+      </g>
+      <g transform="translate(24, 166)">
+        <circle cx="5" cy="7" r="3.8" fill="#f34b7d" />
+        <text x="18" y="11" class="font-sans" font-size="11.5" font-weight="500" fill="#f0f6fc">C++</text>
+        <rect x="164" y="3" width="330" height="7.5" rx="3.75" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+        <rect x="164" y="3" width="4.0" height="7.5" rx="3.75" fill="#f34b7d" class="lang-bar" style="animation-delay: 0.32s;" />
+        <text x="556" y="11" text-anchor="end" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">0.5%</text>
+        <text x="652" y="11" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">11.7 KB</text>
+      </g>
+      <g transform="translate(24, 188)">
+        <circle cx="5" cy="7" r="3.8" fill="#384d54" />
+        <text x="18" y="11" class="font-sans" font-size="11.5" font-weight="500" fill="#f0f6fc">Dockerfile</text>
+        <rect x="164" y="3" width="330" height="7.5" rx="3.75" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+        <rect x="164" y="3" width="4.0" height="7.5" rx="3.75" fill="#384d54" class="lang-bar" style="animation-delay: 0.40s;" />
+        <text x="556" y="11" text-anchor="end" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">0.0%</text>
+        <text x="652" y="11" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">387 B</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="311" rx="10" fill="none" stroke="#30363d" stroke-width="1" />
+</svg>

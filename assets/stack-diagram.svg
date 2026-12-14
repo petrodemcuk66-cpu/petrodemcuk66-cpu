@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 364" width="1200" height="364" role="img" aria-label="Technology Stack Architecture Diagram: Frontend, Backend &amp; API, Workflow">
+  <defs>
+    <clipPath id="stack-clip">
+      <rect x="0.5" y="0.5" width="1199" height="363" rx="10" />
+    </clipPath>
+
+    <pattern id="stack-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#161b22" stroke-width="0.9" />
+    </pattern>
+
+    <style>
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      @keyframes signalForward {
+        0% {
+          stroke-dashoffset: 120;
+        }
+        100% {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes signalReverse {
+        0% {
+          stroke-dashoffset: 0;
+        }
+        100% {
+          stroke-dashoffset: 120;
+        }
+      }
+      @keyframes feedbackLoop {
+        0% {
+          stroke-dashoffset: 900;
+        }
+        100% {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes portPulse {
+        0%, 100% {
+          opacity: 0.45;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      .bus-pulse-fwd {
+        stroke-dasharray: 18 102;
+        animation: signalForward 2.2s linear infinite;
+      }
+      .bus-pulse-rev {
+        stroke-dasharray: 18 102;
+        animation: signalReverse 2.6s linear infinite;
+      }
+      .bus-pulse-loop {
+        stroke-dasharray: 48 852;
+        animation: feedbackLoop 7.5s linear infinite;
+      }
+      .port-dot {
+        animation: portPulse 2.4s ease-in-out infinite;
+      }
+      .port-dot-alt {
+        animation: portPulse 2.4s ease-in-out infinite;
+        animation-delay: 1.2s;
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#stack-clip)">
+    <!-- Canvas -->
+    <rect width="1200" height="364" fill="#0d1117" />
+    <rect width="1200" height="364" fill="url(#stack-grid)" />
+
+    <!-- Header Bar -->
+    <rect x="0" y="0" width="1200" height="44" fill="#161b22" fill-opacity="0.7" />
+    <line x1="0" y1="44" x2="1200" y2="44" stroke="#30363d" stroke-width="1" />
+
+    <rect x="28" y="17" width="8" height="8" rx="1.5" fill="#58a6ff" />
+    <text x="44" y="25" class="font-mono" font-size="11.5" font-weight="600" letter-spacing="0.9" fill="#f0f6fc">SYSTEM_ARCHITECTURE // STACK_TOPOLOGY</text>
+
+    <!-- Header Legend -->
+    <g transform="translate(888, 16)">
+      <line x1="0" y1="6" x2="18" y2="6" stroke="#58a6ff" stroke-width="2" />
+      <text x="24" y="10" class="font-mono" font-size="10" fill="#8b949e">REQ_STREAM</text>
+      <line x1="112" y1="6" x2="130" y2="6" stroke="#39d353" stroke-width="2" />
+      <text x="136" y="10" class="font-mono" font-size="10" fill="#8b949e">SYNC_EVENT</text>
+    </g>
+
+    <!-- INTER-CLUSTER SIGNAL BUSES -->
+    <!-- Bus 1: Frontend <-> Backend & API (x=480 to 540) -->
+    <g fill="none">
+      <!-- Forward channel -->
+      <path id="bus-fe-be" d="M 480 156 H 540" stroke="#21262d" stroke-width="2" />
+      <path d="M 480 156 H 540" stroke="#58a6ff" stroke-width="2" class="bus-pulse-fwd" />
+      <!-- Reverse channel -->
+      <path id="bus-be-fe" d="M 480 232 H 540" stroke="#21262d" stroke-width="2" />
+      <path d="M 480 232 H 540" stroke="#39d353" stroke-width="2" class="bus-pulse-rev" />
+
+      <!-- Moving Signal Packets -->
+      <circle r="3" fill="#58a6ff">
+        <animateMotion dur="2.2s" repeatCount="indefinite" path="M 480 156 L 540 156" />
+      </circle>
+      <circle r="3" fill="#39d353">
+        <animateMotion dur="2.6s" repeatCount="indefinite" path="M 540 232 L 480 232" />
+      </circle>
+    </g>
+    <rect x="485" y="182" width="50" height="22" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+    <text x="510" y="197" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="600" fill="#8b949e">JSON</text>
+
+    <!-- Bus 2: Backend & API <-> Workflow (x=830 to 890) -->
+    <g fill="none">
+      <path d="M 830 156 H 890" stroke="#21262d" stroke-width="2" />
+      <path d="M 830 156 H 890" stroke="#58a6ff" stroke-width="2" class="bus-pulse-fwd" />
+      <path d="M 830 232 H 890" stroke="#21262d" stroke-width="2" />
+      <path d="M 830 232 H 890" stroke="#39d353" stroke-width="2" class="bus-pulse-rev" />
+
+      <circle r="3" fill="#58a6ff">
+        <animateMotion dur="2.2s" begin="0.7s" repeatCount="indefinite" path="M 830 156 L 890 156" />
+      </circle>
+      <circle r="3" fill="#39d353">
+        <animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite" path="M 890 232 L 830 232" />
+      </circle>
+    </g>
+    <rect x="835" y="182" width="50" height="22" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+    <text x="860" y="197" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="600" fill="#8b949e">GIT</text>
+
+    <!-- Bottom Feedback Pipeline Bus (Workflow -> Frontend) -->
+    <g fill="none">
+      <path d="M 1031 316 V 338 H 254 V 316" stroke="#21262d" stroke-width="1.5" />
+      <path d="M 1031 316 V 338 H 254 V 316" stroke="#39d353" stroke-width="1.5" stroke-opacity="0.85" class="bus-pulse-loop" />
+      <circle r="3" fill="#39d353">
+        <animateMotion dur="7.5s" repeatCount="indefinite" path="M 1031 316 L 1031 338 L 254 338 L 254 316" />
+      </circle>
+    </g>
+    <rect x="530" y="328" width="220" height="20" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+    <text x="640" y="341" text-anchor="middle" class="font-mono" font-size="9.5" fill="#8b949e">CI/CD · VERSION_SYNC · DEPLOY</text>
+
+    <!-- ========================================================= -->
+    <!-- CLUSTER 1: FRONTEND (x=28, y=64, w=452, h=252)            -->
+    <!-- ========================================================= -->
+    <g transform="translate(28, 64)">
+      <rect width="452" height="252" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <path d="M 0 38 H 452" stroke="#30363d" stroke-width="1" />
+      <circle cx="18" cy="19" r="3.5" fill="#58a6ff" />
+      <text x="30" y="23" class="font-sans" font-size="13" font-weight="600" fill="#f0f6fc">Frontend</text>
+      <text x="436" y="23" text-anchor="end" class="font-mono" font-size="10" fill="#8b949e">01 // UI_LAYER</text>
+
+      <!-- Connector ports on right edge -->
+      <circle cx="452" cy="92" r="3.5" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5" class="port-dot" />
+      <circle cx="452" cy="168" r="3.5" fill="#0d1117" stroke="#39d353" stroke-width="1.5" class="port-dot-alt" />
+      <circle cx="226" cy="252" r="3.5" fill="#0d1117" stroke="#39d353" stroke-width="1.5" />
+
+      <!-- Row 1 Left: JavaScript -->
+      <g transform="translate(16, 54)">
+        <rect width="204" height="52" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="12" y="14" width="24" height="24" rx="4" fill="#161b22" stroke="#f1e05a" stroke-opacity="0.45" stroke-width="1" />
+        <text x="24" y="30" text-anchor="middle" class="font-mono" font-size="10.5" font-weight="700" fill="#f1e05a">JS</text>
+        <text x="46" y="25" class="font-sans" font-size="12.5" font-weight="600" fill="#f0f6fc">JavaScript</text>
+        <text x="46" y="40" class="font-mono" font-size="9.5" fill="#8b949e">ES6+ · Async · DOM</text>
+      </g>
+
+      <!-- Row 1 Right: React -->
+      <g transform="translate(232, 54)">
+        <rect width="204" height="52" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="12" y="14" width="24" height="24" rx="4" fill="#161b22" stroke="#58a6ff" stroke-opacity="0.45" stroke-width="1" />
+        <g transform="translate(24, 26)" fill="none" stroke="#58a6ff" stroke-width="1.1">
+          <ellipse rx="7.5" ry="3" />
+          <ellipse rx="7.5" ry="3" transform="rotate(60)" />
+          <ellipse rx="7.5" ry="3" transform="rotate(120)" />
+          <circle r="1.5" fill="#58a6ff" stroke="none" />
+        </g>
+        <text x="46" y="25" class="font-sans" font-size="12.5" font-weight="600" fill="#f0f6fc">React</text>
+        <text x="46" y="40" class="font-mono" font-size="9.5" fill="#8b949e">Components · Hooks</text>
+      </g>
+
+      <!-- Row 2 Left: Next.js -->
+      <g transform="translate(16, 118)">
+        <rect width="204" height="52" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="12" y="14" width="24" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-opacity="0.5" stroke-width="1" />
+        <g transform="translate(24, 26)">
+          <circle r="7.5" fill="none" stroke="#f0f6fc" stroke-width="1.2" />
+          <path d="M -3.5 3.5 V -3.5 L 4 4.5 V -3.5" fill="none" stroke="#f0f6fc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <text x="46" y="25" class="font-sans" font-size="12.5" font-weight="600" fill="#f0f6fc">Next.js</text>
+        <text x="46" y="40" class="font-mono" font-size="9.5" fill="#8b949e">SSR · App Router</text>
+      </g>
+
+      <!-- Row 2 Right: HTML5 -->
+      <g transform="translate(232, 118)">
+        <rect width="204" height="52" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="12" y="14" width="24" height="24" rx="4" fill="#161b22" stroke="#e34c26" stroke-opacity="0.45" stroke-width="1" />
+        <path d="M 18 20 H 30 L 28.8 31.5 L 24 33 L 19.2 31.5 Z" fill="none" stroke="#e34c26" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M 21 24.5 H 27 M 21.5 28 H 26.5" stroke="#e34c26" stroke-width="1.2" stroke-linecap="round" />
+        <text x="46" y="25" class="font-sans" font-size="12.5" font-weight="600" fill="#f0f6fc">HTML5</text>
+        <text x="46" y="40" class="font-mono" font-size="9.5" fill="#8b949e">Semantic · A11y</text>
+      </g>
+
+      <!-- Row 3 Left: CSS3 -->
+      <g transform="translate(16, 182)">
+        <rect width="204" height="52" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="12" y="14" width="24" height="24" rx="4" fill="#161b22" stroke="#58a6ff" stroke-opacity="0.45" stroke-width="1" />
+        <path d="M 18 20 H 30 L 28.8 31.5 L 24 33 L 19.2 31.5 Z" fill="none" stroke="#58a6ff" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M 20.5 24 L 24 26 L 27.5 24 M 21 28.5 L 24 30 L 27 28.5" fill="none" stroke="#58a6ff" stroke-width="1.1" stroke-linecap="round" />
+        <text x="46" y="25" class="font-sans" font-size="12.5" font-weight="600" fill="#f0f6fc">CSS3</text>
+        <text x="46" y="40" class="font-mono" font-size="9.5" fill="#8b949e">Grid · Flex · Motion</text>
+      </g>
+
+      <!-- Row 3 Right: Responsive Web Design -->
+      <g transform="translate(232, 182)">
+        <rect width="204" height="52" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="12" y="14" width="24" height="24" rx="4" fill="#161b22" stroke="#39d353" stroke-opacity="0.45" stroke-width="1" />
+        <!-- Desktop + Mobile viewport icon -->
+        <rect x="16" y="20" width="12" height="9" rx="1.2" fill="none" stroke="#39d353" stroke-width="1.2" />
+        <line x1="19" y1="31.5" x2="25" y2="31.5" stroke="#39d353" stroke-width="1.2" stroke-linecap="round" />
+        <rect x="25.5" y="23.5" width="6" height="9.5" rx="1" fill="#161b22" stroke="#39d353" stroke-width="1.2" />
+        <text x="45" y="25" class="font-sans" font-size="11.5" font-weight="600" fill="#f0f6fc">Responsive Web Design</text>
+        <text x="45" y="40" class="font-mono" font-size="9.5" fill="#8b949e">Fluid · Adaptive UI</text>
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- CLUSTER 2: BACKEND & API (x=540, y=64, w=290, h=252)      -->
+    <!-- ========================================================= -->
+    <g transform="translate(540, 64)">
+      <rect width="290" height="252" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <path d="M 0 38 H 290" stroke="#30363d" stroke-width="1" />
+      <circle cx="18" cy="19" r="3.5" fill="#39d353" />
+      <text x="30" y="23" class="font-sans" font-size="13" font-weight="600" fill="#f0f6fc">Backend &amp; API</text>
+      <text x="274" y="23" text-anchor="end" class="font-mono" font-size="10" fill="#8b949e">02 // LOGIC</text>
+
+      <!-- Ports -->
+      <circle cx="0" cy="92" r="3.5" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5" class="port-dot" />
+      <circle cx="0" cy="168" r="3.5" fill="#0d1117" stroke="#39d353" stroke-width="1.5" class="port-dot-alt" />
+      <circle cx="290" cy="92" r="3.5" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5" class="port-dot" />
+      <circle cx="290" cy="168" r="3.5" fill="#0d1117" stroke="#39d353" stroke-width="1.5" class="port-dot-alt" />
+
+      <!-- Tile 1: Python -->
+      <g transform="translate(16, 54)">
+        <rect width="258" height="52" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="12" y="14" width="24" height="24" rx="4" fill="#161b22" stroke="#3572A5" stroke-opacity="0.65" stroke-width="1" />
+        <path d="M 20 20 H 26 V 25 H 20 V 22 M 28 32 H 22 V 27 H 28 V 30" fill="none" stroke="#58a6ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="22.5" cy="21.5" r="0.8" fill="#f1e05a" />
+        <circle cx="25.5" cy="30.5" r="0.8" fill="#f1e05a" />
+        <text x="48" y="25" class="font-sans" font-size="13" font-weight="600" fill="#f0f6fc">Python</text>
+        <text x="48" y="40" class="font-mono" font-size="9.5" fill="#8b949e">Services · Automation · Scripts</text>
+      </g>
+
+      <!-- Tile 2: REST API -->
+      <g transform="translate(16, 118)">
+        <rect width="258" height="52" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="12" y="14" width="24" height="24" rx="4" fill="#161b22" stroke="#58a6ff" stroke-opacity="0.45" stroke-width="1" />
+        <text x="24" y="30" text-anchor="middle" class="font-mono" font-size="11" font-weight="700" fill="#58a6ff">{ }</text>
+        <text x="48" y="25" class="font-sans" font-size="13" font-weight="600" fill="#f0f6fc">REST API</text>
+        <text x="48" y="40" class="font-mono" font-size="9.5" fill="#8b949e">HTTP · JSON · Schema Design</text>
+      </g>
+
+      <!-- Tile 3: API Integration -->
+      <g transform="translate(16, 182)">
+        <rect width="258" height="52" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="12" y="14" width="24" height="24" rx="4" fill="#161b22" stroke="#39d353" stroke-opacity="0.45" stroke-width="1" />
+        <circle cx="19" cy="26" r="2.2" fill="none" stroke="#39d353" stroke-width="1.3" />
+        <circle cx="29" cy="26" r="2.2" fill="none" stroke="#39d353" stroke-width="1.3" />
+        <line x1="21.5" y1="26" x2="26.5" y2="26" stroke="#39d353" stroke-width="1.3" />
+        <text x="48" y="25" class="font-sans" font-size="13" font-weight="600" fill="#f0f6fc">API Integration</text>
+        <text x="48" y="40" class="font-mono" font-size="9.5" fill="#8b949e">Webhooks · Auth · Data Sync</text>
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- CLUSTER 3: WORKFLOW (x=890, y=64, w=282, h=252)           -->
+    <!-- ========================================================= -->
+    <g transform="translate(890, 64)">
+      <rect width="282" height="252" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <path d="M 0 38 H 282" stroke="#30363d" stroke-width="1" />
+      <circle cx="18" cy="19" r="3.5" fill="#f0f6fc" />
+      <text x="30" y="23" class="font-sans" font-size="13" font-weight="600" fill="#f0f6fc">Workflow</text>
+      <text x="266" y="23" text-anchor="end" class="font-mono" font-size="10" fill="#8b949e">03 // VCS</text>
+
+      <!-- Ports -->
+      <circle cx="0" cy="92" r="3.5" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5" class="port-dot" />
+      <circle cx="0" cy="168" r="3.5" fill="#0d1117" stroke="#39d353" stroke-width="1.5" class="port-dot-alt" />
+      <circle cx="141" cy="252" r="3.5" fill="#0d1117" stroke="#39d353" stroke-width="1.5" />
+
+      <!-- Tile 1: Git -->
+      <g transform="translate(16, 54)">
+        <rect width="250" height="68" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="14" y="22" width="24" height="24" rx="4" fill="#161b22" stroke="#e34c26" stroke-opacity="0.5" stroke-width="1" />
+        <!-- Git branch icon -->
+        <line x1="22" y1="28" x2="22" y2="40" stroke="#e34c26" stroke-width="1.3" />
+        <path d="M 22 36 C 22 32 30 33 30 29" fill="none" stroke="#e34c26" stroke-width="1.3" />
+        <circle cx="22" cy="28" r="1.7" fill="#0d1117" stroke="#e34c26" stroke-width="1.2" />
+        <circle cx="22" cy="40" r="1.7" fill="#0d1117" stroke="#e34c26" stroke-width="1.2" />
+        <circle cx="30" cy="29" r="1.7" fill="#0d1117" stroke="#e34c26" stroke-width="1.2" />
+
+        <text x="50" y="31" class="font-sans" font-size="13.5" font-weight="600" fill="#f0f6fc">Git</text>
+        <text x="50" y="48" class="font-mono" font-size="9.5" fill="#8b949e">Branching · Clean Commits</text>
+      </g>
+
+      <!-- Tile 2: GitHub -->
+      <g transform="translate(16, 134)">
+        <rect width="250" height="68" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+        <rect x="14" y="22" width="24" height="24" rx="4" fill="#161b22" stroke="#f0f6fc" stroke-opacity="0.35" stroke-width="1" />
+        <!-- Clean GitHub Mark -->
+        <path transform="translate(18.5, 26.5) scale(0.62)" fill="#f0f6fc" fill-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
+
+        <text x="50" y="31" class="font-sans" font-size="13.5" font-weight="600" fill="#f0f6fc">GitHub</text>
+        <text x="50" y="48" class="font-mono" font-size="9.5" fill="#8b949e">Actions · PRs · Automation</text>
+      </g>
+
+      <!-- Workflow Telemetry Footer -->
+      <rect x="16" y="214" width="250" height="24" rx="4" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+      <circle cx="28" cy="226" r="3" fill="#39d353" />
+      <text x="38" y="230" class="font-mono" font-size="9.5" fill="#8b949e">CI_STATUS: <tspan fill="#39d353">AUTOMATED</tspan></text>
+    </g>
+  </g>
+
+  <!-- Outer Crisp 1px Frame -->
+  <rect x="0.5" y="0.5" width="1199" height="363" rx="10" fill="none" stroke="#30363d" stroke-width="1" />
+</svg>
