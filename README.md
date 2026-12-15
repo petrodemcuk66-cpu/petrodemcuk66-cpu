@@ -24,7 +24,6 @@
 
 <br />
 
-
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./assets/snake-light.svg" />
