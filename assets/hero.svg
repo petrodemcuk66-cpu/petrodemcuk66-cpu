@@ -4,21 +4,21 @@
       <rect x="0.5" y="0.5" width="1199" height="239" rx="10" />
     </clipPath>
 
-    <pattern id="grid-minor" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#161b22" stroke-width="1" />
+    <pattern id="grid-minor" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#161b22" stroke-width="1" />
     </pattern>
 
-    <pattern id="grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
-      <rect width="100" height="100" fill="url(#grid-minor)" />
-      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#21262d" stroke-width="1" />
+    <pattern id="grid-major" width="96" height="96" patternUnits="userSpaceOnUse">
+      <rect width="96" height="96" fill="url(#grid-minor)" />
+      <path d="M 96 0 L 0 0 0 96" fill="none" stroke="#21262d" stroke-width="1" />
     </pattern>
 
-    <radialGradient id="glow-blue" cx="72%" cy="30%" r="48%">
-      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.09" />
+    <radialGradient id="glow-blue" cx="78%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="glow-green" cx="15%" cy="85%" r="38%">
+    <radialGradient id="glow-green" cx="14%" cy="85%" r="36%">
       <stop offset="0%" stop-color="#39d353" stop-opacity="0.06" />
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0" />
     </radialGradient>
@@ -28,12 +28,12 @@
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       }
       .font-mono {
-        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-family: "JetBrains Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
       }
       @keyframes statusPing {
         0% {
           transform: scale(1);
-          opacity: 0.75;
+          opacity: 0.8;
         }
         75%, 100% {
           transform: scale(2.4);
@@ -42,7 +42,7 @@
       }
       @keyframes pulseFlow {
         0% {
-          stroke-dashoffset: 480;
+          stroke-dashoffset: 560;
         }
         100% {
           stroke-dashoffset: 0;
@@ -62,18 +62,18 @@
         animation: statusPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
       }
       .trace-pulse-blue {
-        stroke-dasharray: 56 424;
-        animation: pulseFlow 4.6s linear infinite;
+        stroke-dasharray: 64 496;
+        animation: pulseFlow 4.4s linear infinite;
       }
       .trace-pulse-blue-slow {
-        stroke-dasharray: 44 436;
-        animation: pulseFlow 6.2s linear infinite;
-        animation-delay: -2.1s;
+        stroke-dasharray: 52 508;
+        animation: pulseFlow 6s linear infinite;
+        animation-delay: -2s;
       }
       .trace-pulse-green {
-        stroke-dasharray: 48 432;
-        animation: pulseFlow 5.2s linear infinite;
-        animation-delay: -1.3s;
+        stroke-dasharray: 56 504;
+        animation: pulseFlow 5s linear infinite;
+        animation-delay: -1.2s;
       }
       .node-pulse {
         animation: nodeBlink 3s ease-in-out infinite;
@@ -86,113 +86,50 @@
   </defs>
 
   <g clip-path="url(#hero-clip)">
-    <!-- Base Background -->
     <rect width="1200" height="240" fill="#0d1117" />
     <rect width="1200" height="240" fill="url(#grid-major)" />
     <rect width="1200" height="240" fill="url(#glow-blue)" />
     <rect width="1200" height="240" fill="url(#glow-green)" />
 
-    <!-- Engineering Bus Traces (Background Layer) -->
+    <!-- Clean Engineering Circuit Traces (Right Side) -->
     <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Base static tracks -->
-      <path d="M 540 52 H 710 L 742 84 H 835" stroke="#21262d" stroke-width="1.5" />
-      <path d="M 480 184 H 690 L 728 146 H 835" stroke="#21262d" stroke-width="1.5" />
-      <path d="M 600 0 V 36 L 634 70 H 780 L 806 96 H 835" stroke="#21262d" stroke-width="1.2" />
-      <path d="M 1152 120 H 1200" stroke="#21262d" stroke-width="1.5" />
-      <path d="M 994 198 V 240" stroke="#21262d" stroke-width="1.5" />
+      <path d="M 700 60 H 860 L 904 104 H 1080 L 1116 68 H 1200" stroke="#21262d" stroke-width="1.8" />
+      <path d="M 740 120 H 920 L 952 152 H 1140" stroke="#21262d" stroke-width="1.8" />
+      <path d="M 660 184 H 880 L 928 136 H 1040 L 1072 168 H 1200" stroke="#21262d" stroke-width="1.8" />
+      <path d="M 816 0 V 36 L 844 64 H 980" stroke="#21262d" stroke-width="1.4" />
 
-      <!-- Animated signal pulses -->
-      <path d="M 540 52 H 710 L 742 84 H 835" stroke="#58a6ff" stroke-width="1.75" stroke-opacity="0.85" class="trace-pulse-blue" />
-      <path d="M 480 184 H 690 L 728 146 H 835" stroke="#39d353" stroke-width="1.75" stroke-opacity="0.85" class="trace-pulse-green" />
-      <path d="M 600 0 V 36 L 634 70 H 780 L 806 96 H 835" stroke="#58a6ff" stroke-width="1.4" stroke-opacity="0.65" class="trace-pulse-blue-slow" />
+      <path d="M 700 60 H 860 L 904 104 H 1080 L 1116 68 H 1200" stroke="#58a6ff" stroke-width="2.2" stroke-opacity="0.9" class="trace-pulse-blue" />
+      <path d="M 740 120 H 920 L 952 152 H 1140" stroke="#39d353" stroke-width="2" stroke-opacity="0.85" class="trace-pulse-green" />
+      <path d="M 660 184 H 880 L 928 136 H 1040 L 1072 168 H 1200" stroke="#58a6ff" stroke-width="2" stroke-opacity="0.75" class="trace-pulse-blue-slow" />
     </g>
 
-    <!-- Trace Junction Vias -->
+    <!-- Terminal Nodes -->
     <g>
-      <circle cx="540" cy="52" r="3" fill="#0d1117" stroke="#30363d" stroke-width="1.5" />
-      <circle cx="710" cy="52" r="2.5" fill="#58a6ff" class="node-pulse" />
-      <circle cx="480" cy="184" r="3" fill="#0d1117" stroke="#30363d" stroke-width="1.5" />
-      <circle cx="690" cy="184" r="2.5" fill="#39d353" class="node-pulse-delay" />
-      <circle cx="835" cy="84" r="3" fill="#58a6ff" />
-      <circle cx="835" cy="96" r="2.5" fill="#58a6ff" fill-opacity="0.7" />
-      <circle cx="835" cy="146" r="3" fill="#39d353" />
-    </g>
-
-    <!-- Corner Precision Markers -->
-    <g stroke="#30363d" stroke-width="1">
-      <path d="M 16 24 V 16 H 24" fill="none" />
-      <path d="M 1184 24 V 16 H 1176" fill="none" />
-      <path d="M 16 216 V 224 H 24" fill="none" />
-      <path d="M 1184 216 V 224 H 1176" fill="none" />
+      <circle cx="700" cy="60" r="4" fill="#0d1117" stroke="#30363d" stroke-width="1.8" />
+      <circle cx="860" cy="60" r="3.5" fill="#58a6ff" class="node-pulse" />
+      <circle cx="1080" cy="104" r="3.5" fill="#58a6ff" class="node-pulse-delay" />
+      <circle cx="740" cy="120" r="4" fill="#0d1117" stroke="#30363d" stroke-width="1.8" />
+      <circle cx="1140" cy="152" r="4" fill="#39d353" class="node-pulse" />
+      <circle cx="660" cy="184" r="4" fill="#0d1117" stroke="#30363d" stroke-width="1.8" />
+      <circle cx="928" cy="136" r="3.5" fill="#58a6ff" />
+      <circle cx="980" cy="64" r="3" fill="#30363d" />
     </g>
 
     <!-- Live Status Badge -->
     <g>
-      <rect x="48" y="34" width="222" height="26" rx="5" fill="#161b22" stroke="#30363d" stroke-width="1" />
-      <circle cx="65" cy="47" r="4" fill="#39d353" fill-opacity="0.4" class="status-ring" />
-      <circle cx="65" cy="47" r="3.5" fill="#39d353" />
-      <text x="78" y="51" class="font-mono" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="#f0f6fc">OPEN TO COLLABORATION</text>
+      <rect x="52" y="34" width="292" height="34" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
+      <circle cx="74" cy="51" r="5" fill="#39d353" fill-opacity="0.4" class="status-ring" />
+      <circle cx="74" cy="51" r="4.5" fill="#39d353" />
+      <text x="92" y="56.5" class="font-mono" font-size="15" font-weight="700" fill="#f0f6fc">OPEN TO COLLABORATION</text>
     </g>
 
-    <!-- Top Technical Index -->
-    <text x="286" y="51" class="font-mono" font-size="10.5" fill="#8b949e" letter-spacing="0.8">// SYS.PROFILE :: REV_2.0</text>
+    <!-- Main Name -->
+    <text x="52" y="138" class="font-sans" font-size="54" font-weight="700" letter-spacing="-1" fill="#f0f6fc">Petro Demchuk</text>
 
-    <!-- Primary Identity -->
-    <text x="48" y="118" class="font-sans" font-size="42" font-weight="700" letter-spacing="-0.8" fill="#f0f6fc">Petro Demchuk</text>
-
-    <!-- Specialization Line -->
-    <text x="48" y="150" class="font-mono" font-size="16" font-weight="700" fill="#39d353">&gt;_</text>
-    <text x="76" y="150" class="font-sans" font-size="18" font-weight="500" fill="#58a6ff" letter-spacing="0.1">Frontend &amp; Full-Stack Web Developer</text>
-
-    <!-- Metadata Specification Strip -->
-    <g transform="translate(48, 178)">
-      <rect x="0" y="0" width="520" height="30" rx="5" fill="#161b22" fill-opacity="0.85" stroke="#30363d" stroke-width="1" />
-      <text x="14" y="19" class="font-mono" font-size="11" fill="#8b949e">USER</text>
-      <text x="52" y="19" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">petrodemcuk66-cpu</text>
-
-      <line x1="186" y1="7" x2="186" y2="23" stroke="#30363d" stroke-width="1" />
-
-      <text x="200" y="19" class="font-mono" font-size="11" fill="#8b949e">FOCUS</text>
-      <text x="246" y="19" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">UI Architecture · APIs</text>
-
-      <line x1="416" y1="7" x2="416" y2="23" stroke="#30363d" stroke-width="1" />
-
-      <text x="430" y="19" class="font-mono" font-size="11" fill="#8b949e">TZ</text>
-      <text x="452" y="19" class="font-mono" font-size="11" font-weight="600" fill="#39d353">UTC+2</text>
-    </g>
-
-    <!-- Right Architectural Spec Card -->
-    <g>
-      <rect x="835" y="36" width="317" height="166" rx="8" fill="#161b22" fill-opacity="0.95" stroke="#30363d" stroke-width="1" />
-      <path d="M 835 66 H 1152" stroke="#30363d" stroke-width="1" />
-
-      <text x="851" y="55" class="font-mono" font-size="10.5" font-weight="600" fill="#8b949e" letter-spacing="0.8">RUNTIME_SPEC</text>
-      <rect x="1084" y="43" width="54" height="16" rx="3" fill="#0d1117" stroke="#30363d" stroke-width="1" />
-      <text x="1111" y="54" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="600" fill="#39d353">READY</text>
-
-      <!-- Key-Value Rows -->
-      <text x="851" y="90" class="font-mono" font-size="11.5" fill="#8b949e">frontend</text>
-      <text x="920" y="90" class="font-mono" font-size="11.5" fill="#30363d">::</text>
-      <text x="942" y="90" class="font-mono" font-size="11.5" fill="#f0f6fc">JS · React · Next.js</text>
-
-      <text x="851" y="114" class="font-mono" font-size="11.5" fill="#8b949e">styling</text>
-      <text x="920" y="114" class="font-mono" font-size="11.5" fill="#30363d">::</text>
-      <text x="942" y="114" class="font-mono" font-size="11.5" fill="#f0f6fc">HTML5 · CSS3 · RWD</text>
-
-      <text x="851" y="138" class="font-mono" font-size="11.5" fill="#8b949e">backend</text>
-      <text x="920" y="138" class="font-mono" font-size="11.5" fill="#30363d">::</text>
-      <text x="942" y="138" class="font-mono" font-size="11.5" fill="#58a6ff">Python · REST APIs</text>
-
-      <text x="851" y="162" class="font-mono" font-size="11.5" fill="#8b949e">workflow</text>
-      <text x="920" y="162" class="font-mono" font-size="11.5" fill="#30363d">::</text>
-      <text x="942" y="162" class="font-mono" font-size="11.5" fill="#39d353">Git · GitHub Actions</text>
-
-      <line x1="851" y1="176" x2="1136" y2="176" stroke="#21262d" stroke-width="1" />
-      <text x="851" y="191" class="font-mono" font-size="9.5" fill="#8b949e">TELEMETRY: LOCAL_SVG_PIPELINE</text>
-      <text x="1136" y="191" text-anchor="end" class="font-mono" font-size="9.5" fill="#58a6ff">1200x240</text>
-    </g>
+    <!-- Specialization -->
+    <text x="52" y="182" class="font-mono" font-size="22" font-weight="700" fill="#39d353">&gt;</text>
+    <text x="76" y="182" class="font-sans" font-size="24" font-weight="600" fill="#58a6ff">Frontend &amp; Full-Stack Web Developer</text>
   </g>
 
-  <!-- Outer Crisp 1px Frame -->
   <rect x="0.5" y="0.5" width="1199" height="239" rx="10" fill="none" stroke="#30363d" stroke-width="1" />
 </svg>

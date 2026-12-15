@@ -21,7 +21,6 @@ import textwrap
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -62,8 +61,7 @@ FONT_SANS = (
     '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
 )
 FONT_MONO = (
-    '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, '
-    '"Liberation Mono", "Courier New", monospace'
+    '"JetBrains Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace'
 )
 
 
@@ -219,8 +217,8 @@ def fetch_commit_count_rest(
     username: str,
     repos: list[dict[str, Any]],
     headers: dict[str, str],
-) -> tuple[int, str]:
-    """Try search/commits first, then sum per-repo default-branch commits, then contributions page."""
+) -> int:
+    """Try search/commits first, then per-repo commit count, then contributions summary."""
     search_headers = dict(headers)
     search_headers["Accept"] = "application/vnd.github.cloak-preview+json"
     q = urllib.parse.quote(f"author:{username}")
@@ -228,7 +226,7 @@ def fetch_commit_count_rest(
     if status == 200:
         data = json.loads(text)
         if "total_count" in data:
-            return int(data["total_count"]), "public authored"
+            return int(data["total_count"])
 
     total = 0
     counted_any = False
@@ -241,9 +239,8 @@ def fetch_commit_count_rest(
             total += c
 
     if counted_any:
-        return total, "across repositories"
+        return total
 
-    # Last-resort public contribution calendar summary (no API rate limit)
     c_status, _, c_html = http_request(
         f"https://github.com/users/{username}/contributions",
         headers={"Accept": "text/html"},
@@ -251,9 +248,9 @@ def fetch_commit_count_rest(
     if c_status == 200:
         m = re.search(r"([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year", c_html)
         if m:
-            return int(m.group(1).replace(",", "")), "last 12 months"
+            return int(m.group(1).replace(",", ""))
 
-    return 0, "unavailable"
+    return 0
 
 
 def collect_github_stats(username: str, token: str | None) -> dict[str, Any]:
@@ -273,11 +270,9 @@ def collect_github_stats(username: str, token: str | None) -> dict[str, Any]:
                 stars = int(node.get("stargazerCount") or 0)
                 total_stars += stars
 
-                repo_langs: dict[str, int] = {}
                 for edge in (node.get("languages") or {}).get("edges") or []:
                     lname = edge["node"]["name"]
                     lsize = int(edge["size"] or 0)
-                    repo_langs[lname] = lsize
                     lang_bytes[lname] = lang_bytes.get(lname, 0) + lsize
 
                 target = (node.get("defaultBranchRef") or {}).get("target") or {}
@@ -303,7 +298,6 @@ def collect_github_stats(username: str, token: str | None) -> dict[str, Any]:
                 contrib.get("restrictedContributionsCount") or 0
             )
 
-            # Prefer search/commits for all-time authored commits if available; fallback to max(branch_commits_sum, yearly_commits)
             search_headers = dict(headers)
             search_headers["Accept"] = "application/vnd.github.cloak-preview+json"
             q = urllib.parse.quote(f"author:{username}")
@@ -313,22 +307,19 @@ def collect_github_stats(username: str, token: str | None) -> dict[str, Any]:
             if sc_status == 200:
                 sc_count = int(json.loads(sc_text).get("total_count") or 0)
                 total_commits = max(sc_count, yearly_commits)
-                commit_note = "all-time public"
             else:
                 total_commits = max(branch_commits_sum, yearly_commits)
-                commit_note = "repo history"
 
             return {
                 "username": username,
                 "public_repos": int(gql_user["repositories"]["totalCount"]),
                 "total_stars": total_stars,
                 "total_commits": total_commits,
-                "commit_note": commit_note,
                 "languages": lang_bytes,
                 "repos": repos,
             }
 
-    # REST fallback (unauthenticated or GraphQL unavailable)
+    # REST fallback
     u_status, _, u_text = http_request(f"{API_BASE}/users/{username}", headers=headers)
     if u_status != 200:
         raise RuntimeError(f"GitHub API /users/{username} failed ({u_status}): {u_text[:300]}")
@@ -372,31 +363,16 @@ def collect_github_stats(username: str, token: str | None) -> dict[str, Any]:
             }
         )
 
-    total_commits, commit_note = fetch_commit_count_rest(username, raw_repos, headers)
+    total_commits = fetch_commit_count_rest(username, raw_repos, headers)
 
     return {
         "username": username,
         "public_repos": int(user_data.get("public_repos") or len(repos)),
         "total_stars": total_stars,
         "total_commits": total_commits,
-        "commit_note": commit_note,
         "languages": lang_bytes,
         "repos": repos,
     }
-
-
-def format_bytes(num_bytes: int) -> str:
-    if num_bytes >= 1_048_576:
-        return f"{num_bytes / 1_048_576:.2f} MB"
-    if num_bytes >= 1024:
-        return f"{num_bytes / 1024:.1f} KB"
-    return f"{num_bytes} B"
-
-
-def format_size_kb(size_kb: int) -> str:
-    if size_kb >= 1024:
-        return f"{size_kb / 1024:.1f} MB"
-    return f"{size_kb} KB"
 
 
 def compute_language_breakdown(lang_bytes: dict[str, int], max_items: int = 6) -> list[dict[str, Any]]:
@@ -433,19 +409,12 @@ def select_featured_repos(repos: list[dict[str, Any]], username: str, limit: int
         for r in repos
         if r["name"].lower() != username.lower() and not r.get("is_empty") and r.get("size_kb", 0) > 0
     ]
-    # Rank by stars first, then most recently pushed
     candidates.sort(key=lambda r: (r["stars"], r["pushed_at"]), reverse=True)
     return candidates[:limit]
 
 
-def wrap_description(repo: dict[str, Any], width: int = 44) -> list[str]:
-    desc = (repo.get("description") or "").strip()
-    if not desc:
-        lang = repo.get("language") or "Multi-language"
-        size_label = format_size_kb(int(repo.get("size_kb") or 0))
-        desc = f"{lang} repository ({size_label} tracked)"
-
-    lines = textwrap.wrap(desc, width=width, break_long_words=True, break_on_hyphens=True)
+def wrap_description(desc: str, width: int = 52) -> list[str]:
+    lines = textwrap.wrap(desc.strip(), width=width, break_long_words=True, break_on_hyphens=True)
     if len(lines) > 2:
         second = lines[1]
         if len(second) > width - 3:
@@ -456,87 +425,75 @@ def wrap_description(repo: dict[str, Any], width: int = 44) -> list[str]:
 
 def render_stats_card(stats: dict[str, Any]) -> str:
     languages = compute_language_breakdown(stats["languages"], max_items=6)
-    total_lang_bytes = sum(stats["languages"].values())
-    active_repos = sum(1 for r in stats["repos"] if not r.get("is_empty") and r.get("size_kb", 0) > 0)
-    top_lang = languages[0]["name"] if languages else "N/A"
-    now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-    # Stacked bar segments (x=24..676 -> width=652)
-    bar_x = 24.0
-    bar_w = 652.0
+    # Stacked bar segments inside Language panel (width=436)
+    bar_w = 436.0
     stacked_segments: list[str] = []
     if languages:
         pct_sum = sum(item["pct"] for item in languages) or 100.0
-        cursor = bar_x
+        cursor = 0.0
         for idx, item in enumerate(languages):
             seg_w = (
-                (bar_x + bar_w) - cursor
+                max(0.0, bar_w - cursor)
                 if idx == len(languages) - 1
                 else round(bar_w * (item["pct"] / pct_sum), 2)
             )
             stacked_segments.append(
-                f'<rect x="{cursor:.2f}" y="0" width="{max(seg_w, 1.5):.2f}" height="10" fill="{item["color"]}" />'
+                f'<rect x="{cursor:.2f}" y="0" width="{max(seg_w, 2.0):.2f}" height="10" fill="{item["color"]}" />'
             )
             cursor += seg_w
 
-    # Individual animated language rows (6 rows fit cleanly within 220px card height)
+    # Animated language rows (6 rows fit cleanly in 212px card)
     lang_rows_svg: list[str] = []
     for idx, item in enumerate(languages):
-        y_row = 78 + idx * 22
+        y_row = 74 + idx * 22
         pct_val = item["pct"]
-        # Scale bar visually so 100% fills 330px and small languages remain visible
-        fill_w = max(4.0, round(330.0 * min(pct_val, 100.0) / 100.0, 2))
+        fill_w = max(5.0, round(240.0 * min(pct_val, 100.0) / 100.0, 2))
         delay = f"{idx * 0.08:.2f}s"
         esc_name = html.escape(item["name"])
-        size_txt = format_bytes(item["bytes"])
 
         lang_rows_svg.append(
-            f'''      <g transform="translate(24, {y_row})">
-        <circle cx="5" cy="7" r="3.8" fill="{item["color"]}" />
-        <text x="18" y="11" class="font-sans" font-size="11.5" font-weight="500" fill="#f0f6fc">{esc_name}</text>
-        <rect x="164" y="3" width="330" height="7.5" rx="3.75" fill="#0d1117" stroke="#21262d" stroke-width="1" />
-        <rect x="164" y="3" width="{fill_w}" height="7.5" rx="3.75" fill="{item["color"]}" class="lang-bar" style="animation-delay: {delay};" />
-        <text x="556" y="11" text-anchor="end" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">{pct_val:.1f}%</text>
-        <text x="652" y="11" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">{size_txt}</text>
+            f'''      <g transform="translate(22, {y_row})">
+        <circle cx="5" cy="7" r="4.5" fill="{item["color"]}" />
+        <text x="18" y="11" class="font-sans" font-size="13.5" font-weight="600" fill="#f0f6fc">{esc_name}</text>
+        <rect x="128" y="3" width="240" height="8" rx="4" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+        <rect x="128" y="3" width="{fill_w}" height="8" rx="4" fill="{item["color"]}" class="lang-bar" style="animation-delay: {delay};" />
+        <text x="436" y="11" text-anchor="end" class="font-mono" font-size="13" font-weight="700" fill="#f0f6fc">{pct_val:.1f}%</text>
       </g>'''
         )
 
     kpis = [
         {
-            "x": 28,
-            "y": 64,
-            "label": "TOTAL COMMITS",
+            "x": 20,
+            "y": 20,
+            "label": "Total Commits",
             "value": f"{stats['total_commits']:,}",
-            "sub": stats["commit_note"],
             "accent": "#58a6ff",
-            "icon": '<circle cx="8" cy="8" r="2.5" fill="none" stroke="#58a6ff" stroke-width="1.5" /><line x1="1" y1="8" x2="5.5" y2="8" stroke="#58a6ff" stroke-width="1.5" /><line x1="10.5" y1="8" x2="15" y2="8" stroke="#58a6ff" stroke-width="1.5" />',
+            "icon": '<circle cx="8" cy="8" r="2.8" fill="none" stroke="#58a6ff" stroke-width="1.6" /><line x1="1" y1="8" x2="5.2" y2="8" stroke="#58a6ff" stroke-width="1.6" /><line x1="10.8" y1="8" x2="15" y2="8" stroke="#58a6ff" stroke-width="1.6" />',
         },
         {
-            "x": 246,
-            "y": 64,
-            "label": "TOTAL STARS",
+            "x": 200,
+            "y": 20,
+            "label": "Total Stars",
             "value": f"{stats['total_stars']:,}",
-            "sub": "public repositories",
             "accent": "#39d353",
-            "icon": '<polygon points="8,1.5 10,5.6 14.5,6.2 11.2,9.4 12,13.9 8,11.8 4,13.9 4.8,9.4 1.5,6.2 6,5.6" fill="none" stroke="#39d353" stroke-width="1.4" stroke-linejoin="round" />',
+            "icon": '<polygon points="8,1.5 10,5.6 14.5,6.2 11.2,9.4 12,13.9 8,11.8 4,13.9 4.8,9.4 1.5,6.2 6,5.6" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linejoin="round" />',
         },
         {
-            "x": 28,
-            "y": 180,
-            "label": "PUBLIC REPOS",
+            "x": 20,
+            "y": 132,
+            "label": "Public Repos",
             "value": f"{stats['public_repos']}",
-            "sub": f"{active_repos} non-empty active",
             "accent": "#58a6ff",
-            "icon": '<rect x="2.5" y="1.5" width="11" height="13" rx="1.8" fill="none" stroke="#58a6ff" stroke-width="1.4" /><line x1="5.5" y1="1.5" x2="5.5" y2="14.5" stroke="#58a6ff" stroke-width="1.2" />',
+            "icon": '<rect x="2.5" y="1.5" width="11" height="13" rx="1.8" fill="none" stroke="#58a6ff" stroke-width="1.5" /><line x1="5.5" y1="1.5" x2="5.5" y2="14.5" stroke="#58a6ff" stroke-width="1.3" />',
         },
         {
-            "x": 246,
-            "y": 180,
-            "label": "ACTIVE LANGUAGES",
+            "x": 200,
+            "y": 132,
+            "label": "Languages",
             "value": f"{len(stats['languages'])}",
-            "sub": f"primary: {top_lang}",
             "accent": "#39d353",
-            "icon": '<polyline points="5,4 1.5,8 5,12" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><polyline points="11,4 14.5,8 11,12" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><line x1="9" y1="3" x2="7" y2="13" stroke="#39d353" stroke-width="1.3" stroke-linecap="round" />',
+            "icon": '<polyline points="5,4 1.5,8 5,12" fill="none" stroke="#39d353" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><polyline points="11,4 14.5,8 11,12" fill="none" stroke="#39d353" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><line x1="9" y1="3" x2="7" y2="13" stroke="#39d353" stroke-width="1.4" stroke-linecap="round" />',
         },
     ]
 
@@ -544,25 +501,24 @@ def render_stats_card(stats: dict[str, Any]) -> str:
     for card in kpis:
         kpi_svg.append(
             f'''    <g transform="translate({card["x"]}, {card["y"]})">
-      <rect width="206" height="104" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect width="166" height="100" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
       <rect x="0" y="16" width="3" height="24" rx="1.5" fill="{card["accent"]}" />
-      <g transform="translate(18, 18)">{card["icon"]}</g>
-      <text x="42" y="30" class="font-mono" font-size="10" font-weight="600" letter-spacing="0.8" fill="#8b949e">{card["label"]}</text>
-      <text x="18" y="70" class="font-mono" font-size="28" font-weight="700" fill="#f0f6fc">{html.escape(card["value"])}</text>
-      <text x="18" y="90" class="font-mono" font-size="10.5" fill="#8b949e">{html.escape(card["sub"])}</text>
+      <g transform="translate(16, 18)">{card["icon"]}</g>
+      <text x="40" y="31" class="font-sans" font-size="13.5" font-weight="600" fill="#8b949e">{card["label"]}</text>
+      <text x="16" y="78" class="font-mono" font-size="34" font-weight="700" fill="#f0f6fc">{html.escape(card["value"])}</text>
     </g>'''
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 312" width="1200" height="312" role="img" aria-label="GitHub Telemetry and Language Distribution for {html.escape(stats["username"])}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 252" width="880" height="252" role="img" aria-label="GitHub Statistics and Language Distribution for {html.escape(stats["username"])}">
   <defs>
     <clipPath id="stats-clip">
-      <rect x="0.5" y="0.5" width="1199" height="311" rx="10" />
+      <rect x="0.5" y="0.5" width="879" height="251" rx="10" />
     </clipPath>
     <clipPath id="stacked-bar-clip">
-      <rect x="24" y="0" width="652" height="10" rx="5" />
+      <rect x="0" y="0" width="436" height="10" rx="5" />
     </clipPath>
-    <pattern id="stats-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#161b22" stroke-width="0.9" />
+    <pattern id="stats-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#161b22" stroke-width="0.9" />
     </pattern>
     <style>
       .font-sans {{
@@ -572,12 +528,8 @@ def render_stats_card(stats: dict[str, Any]) -> str:
         font-family: {FONT_MONO};
       }}
       @keyframes barGrow {{
-        from {{
-          transform: scaleX(0);
-        }}
-        to {{
-          transform: scaleX(1);
-        }}
+        from {{ transform: scaleX(0); }}
+        to {{ transform: scaleX(1); }}
       }}
       .lang-bar {{
         transform-box: fill-box;
@@ -588,77 +540,74 @@ def render_stats_card(stats: dict[str, Any]) -> str:
   </defs>
 
   <g clip-path="url(#stats-clip)">
-    <rect width="1200" height="312" fill="#0d1117" />
-    <rect width="1200" height="312" fill="url(#stats-grid)" />
-
-    <!-- Header Bar -->
-    <rect x="0" y="0" width="1200" height="44" fill="#161b22" fill-opacity="0.7" />
-    <line x1="0" y1="44" x2="1200" y2="44" stroke="#30363d" stroke-width="1" />
-    <rect x="28" y="17" width="8" height="8" rx="1.5" fill="#39d353" />
-    <text x="44" y="25" class="font-mono" font-size="11.5" font-weight="600" letter-spacing="0.9" fill="#f0f6fc">TELEMETRY // GITHUB_METRICS</text>
-    <text x="1172" y="25" text-anchor="end" class="font-mono" font-size="10" fill="#8b949e">SYNC: {now_str}</text>
+    <rect width="880" height="252" fill="#0d1117" />
+    <rect width="880" height="252" fill="url(#stats-grid)" />
 
     <!-- Left 2x2 KPI Grid -->
 {chr(10).join(kpi_svg)}
 
-    <!-- Right Language Distribution Panel -->
-    <g transform="translate(472, 64)">
-      <rect width="700" height="220" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
-      <text x="24" y="27" class="font-mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#f0f6fc">LANGUAGE_DISTRIBUTION</text>
-      <text x="676" y="27" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">INDEXED CODE: {format_bytes(total_lang_bytes)}</text>
+    <!-- Right Language Distribution Card -->
+    <g transform="translate(380, 20)">
+      <rect width="480" height="212" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <text x="22" y="29" class="font-sans" font-size="15" font-weight="700" fill="#f0f6fc">Language Distribution</text>
 
-      <!-- Segmented Stacked Overview Bar -->
-      <g transform="translate(0, 41)" clip-path="url(#stacked-bar-clip)">
-        <rect x="24" y="0" width="652" height="10" fill="#0d1117" />
+      <!-- Segmented Overview Bar -->
+      <g transform="translate(22, 42)" clip-path="url(#stacked-bar-clip)">
+        <rect x="0" y="0" width="436" height="10" fill="#0d1117" />
         {"".join(stacked_segments)}
       </g>
-      <line x1="24" y1="64" x2="676" y2="64" stroke="#21262d" stroke-width="1" />
+      <line x1="22" y1="62" x2="458" y2="62" stroke="#21262d" stroke-width="1" />
 
-      <!-- Per-Language Animated Rows -->
+      <!-- Language Rows -->
 {chr(10).join(lang_rows_svg)}
     </g>
   </g>
 
-  <rect x="0.5" y="0.5" width="1199" height="311" rx="10" fill="none" stroke="#30363d" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="879" height="251" rx="10" fill="none" stroke="#30363d" stroke-width="1" />
 </svg>
 '''
 
 
 def render_projects_grid(stats: dict[str, Any]) -> str:
     featured = select_featured_repos(stats["repos"], stats["username"], limit=6)
+    has_any_desc = any((r.get("description") or "").strip() for r in featured)
 
-    card_w = 368
-    card_h = 148
-    gap_x = 20
-    gap_y = 16
-    start_x = 28
-    start_y = 64
+    card_w = 412
+    card_h = 114 if has_any_desc else 88
+    gap_x = 16
+    gap_y = 14
+    start_x = 20
+    start_y = 20
 
-    rows = max(1, (len(featured) + 2) // 3)
-    total_h = start_y + rows * card_h + (rows - 1) * gap_y + 24
+    rows = max(1, (len(featured) + 1) // 2)
+    total_h = start_y + rows * card_h + (rows - 1) * gap_y + 20
 
     cards_svg: list[str] = []
     for idx, repo in enumerate(featured):
-        col = idx % 3
-        row = idx // 3
+        col = idx % 2
+        row = idx // 2
         x = start_x + col * (card_w + gap_x)
         y = start_y + row * (card_h + gap_y)
 
         name = repo["name"]
-        display_name = name if len(name) <= 23 else f"{name[:20]}..."
+        display_name = name if len(name) <= 32 else f"{name[:29]}..."
         lang = repo.get("language") or "Code"
         lang_color = LANGUAGE_COLORS.get(lang, "#8b949e")
         stars = int(repo.get("stars") or 0)
         pushed_date = (repo.get("pushed_at") or "")[:10] or "N/A"
-        desc_lines = wrap_description(repo, width=42)
+        raw_desc = (repo.get("description") or "").strip()
 
         desc_svg = ""
-        for l_idx, line in enumerate(desc_lines):
-            desc_svg += (
-                f'<text x="18" y="{66 + l_idx * 17}" class="font-sans" '
-                f'font-size="12" fill="#8b949e">{html.escape(line)}</text>'
-            )
+        if has_any_desc and raw_desc:
+            lines = wrap_description(raw_desc, width=52)
+            for l_idx, line in enumerate(lines):
+                desc_svg += (
+                    f'<text x="18" y="{54 + l_idx * 16}" class="font-sans" '
+                    f'font-size="12.5" fill="#8b949e">{html.escape(line)}</text>'
+                )
 
+        footer_y = card_h - 18
+        divider_y = card_h - 38
         star_color = "#f0f6fc" if stars > 0 else "#8b949e"
         star_stroke = "#39d353" if stars > 0 else "#8b949e"
         top_accent = "#58a6ff" if stars > 0 else "#30363d"
@@ -666,41 +615,37 @@ def render_projects_grid(stats: dict[str, Any]) -> str:
         cards_svg.append(
             f'''    <g transform="translate({x}, {y})">
       <rect width="{card_w}" height="{card_h}" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
-      <rect x="0" y="16" width="3" height="22" rx="1.5" fill="{top_accent}" />
+      <rect x="0" y="14" width="3" height="22" rx="1.5" fill="{top_accent}" />
 
-      <!-- Repo Header -->
-      <g transform="translate(18, 20)">
-        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.3" />
-        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.1" />
+      <!-- Repo Name -->
+      <g transform="translate(18, 17)">
+        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.4" />
+        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.2" />
       </g>
-      <text x="38" y="32" class="font-mono" font-size="13" font-weight="600" fill="#58a6ff">{html.escape(display_name)}</text>
-      <rect x="304" y="18" width="48" height="18" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
-      <text x="328" y="30" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#8b949e">PUBLIC</text>
-
-      <!-- Description -->
+      <text x="38" y="29" class="font-mono" font-size="15" font-weight="700" fill="#58a6ff">{html.escape(display_name)}</text>
       {desc_svg}
 
       <!-- Footer -->
-      <line x1="18" y1="108" x2="{card_w - 18}" y2="108" stroke="#21262d" stroke-width="1" />
-      <circle cx="23" cy="126" r="4" fill="{lang_color}" />
-      <text x="34" y="130" class="font-mono" font-size="11" fill="#f0f6fc">{html.escape(lang)}</text>
+      <line x1="18" y1="{divider_y}" x2="{card_w - 18}" y2="{divider_y}" stroke="#21262d" stroke-width="1" />
+      <circle cx="24" cy="{footer_y - 4}" r="4.5" fill="{lang_color}" />
+      <text x="36" y="{footer_y}" class="font-sans" font-size="13.5" font-weight="600" fill="#f0f6fc">{html.escape(lang)}</text>
 
-      <g transform="translate(148, 119)">
-        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="{star_stroke}" stroke-width="1.2" stroke-linejoin="round" />
-        <text x="19" y="11" class="font-mono" font-size="11" font-weight="600" fill="{star_color}">{stars}</text>
+      <g transform="translate(154, {footer_y - 11})">
+        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="{star_stroke}" stroke-width="1.3" stroke-linejoin="round" />
+        <text x="20" y="11" class="font-mono" font-size="13" font-weight="700" fill="{star_color}">{stars}</text>
       </g>
 
-      <text x="{card_w - 18}" y="130" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">{pushed_date}</text>
+      <text x="{card_w - 18}" y="{footer_y}" text-anchor="end" class="font-mono" font-size="12.5" font-weight="500" fill="#8b949e">{pushed_date}</text>
     </g>'''
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {total_h}" width="1200" height="{total_h}" role="img" aria-label="Selected Public Repositories for {html.escape(stats["username"])}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 {total_h}" width="880" height="{total_h}" role="img" aria-label="Selected Public Repositories for {html.escape(stats["username"])}">
   <defs>
     <clipPath id="projects-clip">
-      <rect x="0.5" y="0.5" width="1199" height="{total_h - 1}" rx="10" />
+      <rect x="0.5" y="0.5" width="879" height="{total_h - 1}" rx="10" />
     </clipPath>
-    <pattern id="projects-grid-bg" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#161b22" stroke-width="0.9" />
+    <pattern id="projects-grid-bg" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#161b22" stroke-width="0.9" />
     </pattern>
     <style>
       .font-sans {{
@@ -713,21 +658,14 @@ def render_projects_grid(stats: dict[str, Any]) -> str:
   </defs>
 
   <g clip-path="url(#projects-clip)">
-    <rect width="1200" height="{total_h}" fill="#0d1117" />
-    <rect width="1200" height="{total_h}" fill="url(#projects-grid-bg)" />
-
-    <!-- Header Bar -->
-    <rect x="0" y="0" width="1200" height="44" fill="#161b22" fill-opacity="0.7" />
-    <line x1="0" y1="44" x2="1200" y2="44" stroke="#30363d" stroke-width="1" />
-    <rect x="28" y="17" width="8" height="8" rx="1.5" fill="#58a6ff" />
-    <text x="44" y="25" class="font-mono" font-size="11.5" font-weight="600" letter-spacing="0.9" fill="#f0f6fc">REPOSITORIES // SELECTED_PUBLIC_WORK</text>
-    <text x="1172" y="25" text-anchor="end" class="font-mono" font-size="10" fill="#8b949e">RANKED BY STARS &amp; ACTIVITY</text>
+    <rect width="880" height="{total_h}" fill="#0d1117" />
+    <rect width="880" height="{total_h}" fill="url(#projects-grid-bg)" />
 
     <!-- Repository Cards -->
 {chr(10).join(cards_svg)}
   </g>
 
-  <rect x="0.5" y="0.5" width="1199" height="{total_h - 1}" rx="10" fill="none" stroke="#30363d" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="879" height="{total_h - 1}" rx="10" fill="none" stroke="#30363d" stroke-width="1" />
 </svg>
 '''
 

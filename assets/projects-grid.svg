@@ -1,202 +1,171 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Selected Public Repositories for petrodemcuk66-cpu">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 332" width="880" height="332" role="img" aria-label="Selected Public Repositories for petrodemcuk66-cpu">
   <defs>
     <clipPath id="projects-clip">
-      <rect x="0.5" y="0.5" width="1199" height="399" rx="10" />
+      <rect x="0.5" y="0.5" width="879" height="331" rx="10" />
     </clipPath>
-    <pattern id="projects-grid-bg" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#161b22" stroke-width="0.9" />
+    <pattern id="projects-grid-bg" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#161b22" stroke-width="0.9" />
     </pattern>
     <style>
       .font-sans {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       }
       .font-mono {
-        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-family: "JetBrains Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
       }
     </style>
   </defs>
 
   <g clip-path="url(#projects-clip)">
-    <rect width="1200" height="400" fill="#0d1117" />
-    <rect width="1200" height="400" fill="url(#projects-grid-bg)" />
-
-    <!-- Header Bar -->
-    <rect x="0" y="0" width="1200" height="44" fill="#161b22" fill-opacity="0.7" />
-    <line x1="0" y1="44" x2="1200" y2="44" stroke="#30363d" stroke-width="1" />
-    <rect x="28" y="17" width="8" height="8" rx="1.5" fill="#58a6ff" />
-    <text x="44" y="25" class="font-mono" font-size="11.5" font-weight="600" letter-spacing="0.9" fill="#f0f6fc">REPOSITORIES // SELECTED_PUBLIC_WORK</text>
-    <text x="1172" y="25" text-anchor="end" class="font-mono" font-size="10" fill="#8b949e">RANKED BY STARS &amp; ACTIVITY</text>
+    <rect width="880" height="332" fill="#0d1117" />
+    <rect width="880" height="332" fill="url(#projects-grid-bg)" />
 
     <!-- Repository Cards -->
-    <g transform="translate(28, 64)">
-      <rect width="368" height="148" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
-      <rect x="0" y="16" width="3" height="22" rx="1.5" fill="#58a6ff" />
+    <g transform="translate(20, 20)">
+      <rect width="412" height="88" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect x="0" y="14" width="3" height="22" rx="1.5" fill="#58a6ff" />
 
-      <!-- Repo Header -->
-      <g transform="translate(18, 20)">
-        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.3" />
-        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.1" />
+      <!-- Repo Name -->
+      <g transform="translate(18, 17)">
+        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.4" />
+        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.2" />
       </g>
-      <text x="38" y="32" class="font-mono" font-size="13" font-weight="600" fill="#58a6ff">telegram-photo-bot</text>
-      <rect x="304" y="18" width="48" height="18" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
-      <text x="328" y="30" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#8b949e">PUBLIC</text>
-
-      <!-- Description -->
-      <text x="18" y="66" class="font-sans" font-size="12" fill="#8b949e">Python repository (6 KB tracked)</text>
+      <text x="38" y="29" class="font-mono" font-size="15" font-weight="700" fill="#58a6ff">telegram-photo-bot</text>
+      
 
       <!-- Footer -->
-      <line x1="18" y1="108" x2="350" y2="108" stroke="#21262d" stroke-width="1" />
-      <circle cx="23" cy="126" r="4" fill="#3572A5" />
-      <text x="34" y="130" class="font-mono" font-size="11" fill="#f0f6fc">Python</text>
+      <line x1="18" y1="50" x2="394" y2="50" stroke="#21262d" stroke-width="1" />
+      <circle cx="24" cy="66" r="4.5" fill="#3572A5" />
+      <text x="36" y="70" class="font-sans" font-size="13.5" font-weight="600" fill="#f0f6fc">Python</text>
 
-      <g transform="translate(148, 119)">
-        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#39d353" stroke-width="1.2" stroke-linejoin="round" />
-        <text x="19" y="11" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">1</text>
+      <g transform="translate(154, 59)">
+        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#39d353" stroke-width="1.3" stroke-linejoin="round" />
+        <text x="20" y="11" class="font-mono" font-size="13" font-weight="700" fill="#f0f6fc">1</text>
       </g>
 
-      <text x="350" y="130" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">2026-02-05</text>
+      <text x="394" y="70" text-anchor="end" class="font-mono" font-size="12.5" font-weight="500" fill="#8b949e">2026-02-05</text>
     </g>
-    <g transform="translate(416, 64)">
-      <rect width="368" height="148" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
-      <rect x="0" y="16" width="3" height="22" rx="1.5" fill="#58a6ff" />
+    <g transform="translate(448, 20)">
+      <rect width="412" height="88" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect x="0" y="14" width="3" height="22" rx="1.5" fill="#58a6ff" />
 
-      <!-- Repo Header -->
-      <g transform="translate(18, 20)">
-        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.3" />
-        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.1" />
+      <!-- Repo Name -->
+      <g transform="translate(18, 17)">
+        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.4" />
+        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.2" />
       </g>
-      <text x="38" y="32" class="font-mono" font-size="13" font-weight="600" fill="#58a6ff">student-manager-stl-...</text>
-      <rect x="304" y="18" width="48" height="18" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
-      <text x="328" y="30" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#8b949e">PUBLIC</text>
-
-      <!-- Description -->
-      <text x="18" y="66" class="font-sans" font-size="12" fill="#8b949e">C++ repository (4 KB tracked)</text>
+      <text x="38" y="29" class="font-mono" font-size="15" font-weight="700" fill="#58a6ff">student-manager-stl-list</text>
+      
 
       <!-- Footer -->
-      <line x1="18" y1="108" x2="350" y2="108" stroke="#21262d" stroke-width="1" />
-      <circle cx="23" cy="126" r="4" fill="#f34b7d" />
-      <text x="34" y="130" class="font-mono" font-size="11" fill="#f0f6fc">C++</text>
+      <line x1="18" y1="50" x2="394" y2="50" stroke="#21262d" stroke-width="1" />
+      <circle cx="24" cy="66" r="4.5" fill="#f34b7d" />
+      <text x="36" y="70" class="font-sans" font-size="13.5" font-weight="600" fill="#f0f6fc">C++</text>
 
-      <g transform="translate(148, 119)">
-        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#39d353" stroke-width="1.2" stroke-linejoin="round" />
-        <text x="19" y="11" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">1</text>
+      <g transform="translate(154, 59)">
+        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#39d353" stroke-width="1.3" stroke-linejoin="round" />
+        <text x="20" y="11" class="font-mono" font-size="13" font-weight="700" fill="#f0f6fc">1</text>
       </g>
 
-      <text x="350" y="130" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">2026-01-18</text>
+      <text x="394" y="70" text-anchor="end" class="font-mono" font-size="12.5" font-weight="500" fill="#8b949e">2026-01-18</text>
     </g>
-    <g transform="translate(804, 64)">
-      <rect width="368" height="148" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
-      <rect x="0" y="16" width="3" height="22" rx="1.5" fill="#58a6ff" />
+    <g transform="translate(20, 122)">
+      <rect width="412" height="88" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect x="0" y="14" width="3" height="22" rx="1.5" fill="#58a6ff" />
 
-      <!-- Repo Header -->
-      <g transform="translate(18, 20)">
-        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.3" />
-        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.1" />
+      <!-- Repo Name -->
+      <g transform="translate(18, 17)">
+        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.4" />
+        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.2" />
       </g>
-      <text x="38" y="32" class="font-mono" font-size="13" font-weight="600" fill="#58a6ff">Management-System</text>
-      <rect x="304" y="18" width="48" height="18" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
-      <text x="328" y="30" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#8b949e">PUBLIC</text>
-
-      <!-- Description -->
-      <text x="18" y="66" class="font-sans" font-size="12" fill="#8b949e">C++ repository (4 KB tracked)</text>
+      <text x="38" y="29" class="font-mono" font-size="15" font-weight="700" fill="#58a6ff">Management-System</text>
+      
 
       <!-- Footer -->
-      <line x1="18" y1="108" x2="350" y2="108" stroke="#21262d" stroke-width="1" />
-      <circle cx="23" cy="126" r="4" fill="#f34b7d" />
-      <text x="34" y="130" class="font-mono" font-size="11" fill="#f0f6fc">C++</text>
+      <line x1="18" y1="50" x2="394" y2="50" stroke="#21262d" stroke-width="1" />
+      <circle cx="24" cy="66" r="4.5" fill="#f34b7d" />
+      <text x="36" y="70" class="font-sans" font-size="13.5" font-weight="600" fill="#f0f6fc">C++</text>
 
-      <g transform="translate(148, 119)">
-        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#39d353" stroke-width="1.2" stroke-linejoin="round" />
-        <text x="19" y="11" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">1</text>
+      <g transform="translate(154, 59)">
+        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#39d353" stroke-width="1.3" stroke-linejoin="round" />
+        <text x="20" y="11" class="font-mono" font-size="13" font-weight="700" fill="#f0f6fc">1</text>
       </g>
 
-      <text x="350" y="130" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">2026-01-18</text>
+      <text x="394" y="70" text-anchor="end" class="font-mono" font-size="12.5" font-weight="500" fill="#8b949e">2026-01-18</text>
     </g>
-    <g transform="translate(28, 228)">
-      <rect width="368" height="148" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
-      <rect x="0" y="16" width="3" height="22" rx="1.5" fill="#58a6ff" />
+    <g transform="translate(448, 122)">
+      <rect width="412" height="88" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect x="0" y="14" width="3" height="22" rx="1.5" fill="#58a6ff" />
 
-      <!-- Repo Header -->
-      <g transform="translate(18, 20)">
-        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.3" />
-        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.1" />
+      <!-- Repo Name -->
+      <g transform="translate(18, 17)">
+        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.4" />
+        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.2" />
       </g>
-      <text x="38" y="32" class="font-mono" font-size="13" font-weight="600" fill="#58a6ff">Singly-Linked-List</text>
-      <rect x="304" y="18" width="48" height="18" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
-      <text x="328" y="30" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#8b949e">PUBLIC</text>
-
-      <!-- Description -->
-      <text x="18" y="66" class="font-sans" font-size="12" fill="#8b949e">C++ repository (5 KB tracked)</text>
+      <text x="38" y="29" class="font-mono" font-size="15" font-weight="700" fill="#58a6ff">Singly-Linked-List</text>
+      
 
       <!-- Footer -->
-      <line x1="18" y1="108" x2="350" y2="108" stroke="#21262d" stroke-width="1" />
-      <circle cx="23" cy="126" r="4" fill="#f34b7d" />
-      <text x="34" y="130" class="font-mono" font-size="11" fill="#f0f6fc">C++</text>
+      <line x1="18" y1="50" x2="394" y2="50" stroke="#21262d" stroke-width="1" />
+      <circle cx="24" cy="66" r="4.5" fill="#f34b7d" />
+      <text x="36" y="70" class="font-sans" font-size="13.5" font-weight="600" fill="#f0f6fc">C++</text>
 
-      <g transform="translate(148, 119)">
-        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#39d353" stroke-width="1.2" stroke-linejoin="round" />
-        <text x="19" y="11" class="font-mono" font-size="11" font-weight="600" fill="#f0f6fc">1</text>
+      <g transform="translate(154, 59)">
+        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#39d353" stroke-width="1.3" stroke-linejoin="round" />
+        <text x="20" y="11" class="font-mono" font-size="13" font-weight="700" fill="#f0f6fc">1</text>
       </g>
 
-      <text x="350" y="130" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">2026-01-17</text>
+      <text x="394" y="70" text-anchor="end" class="font-mono" font-size="12.5" font-weight="500" fill="#8b949e">2026-01-17</text>
     </g>
-    <g transform="translate(416, 228)">
-      <rect width="368" height="148" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
-      <rect x="0" y="16" width="3" height="22" rx="1.5" fill="#30363d" />
+    <g transform="translate(20, 224)">
+      <rect width="412" height="88" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect x="0" y="14" width="3" height="22" rx="1.5" fill="#30363d" />
 
-      <!-- Repo Header -->
-      <g transform="translate(18, 20)">
-        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.3" />
-        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.1" />
+      <!-- Repo Name -->
+      <g transform="translate(18, 17)">
+        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.4" />
+        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.2" />
       </g>
-      <text x="38" y="32" class="font-mono" font-size="13" font-weight="600" fill="#58a6ff">dima-birthday</text>
-      <rect x="304" y="18" width="48" height="18" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
-      <text x="328" y="30" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#8b949e">PUBLIC</text>
-
-      <!-- Description -->
-      <text x="18" y="66" class="font-sans" font-size="12" fill="#8b949e">HTML repository (36.9 MB tracked)</text>
+      <text x="38" y="29" class="font-mono" font-size="15" font-weight="700" fill="#58a6ff">dima-birthday</text>
+      
 
       <!-- Footer -->
-      <line x1="18" y1="108" x2="350" y2="108" stroke="#21262d" stroke-width="1" />
-      <circle cx="23" cy="126" r="4" fill="#e34c26" />
-      <text x="34" y="130" class="font-mono" font-size="11" fill="#f0f6fc">HTML</text>
+      <line x1="18" y1="50" x2="394" y2="50" stroke="#21262d" stroke-width="1" />
+      <circle cx="24" cy="66" r="4.5" fill="#e34c26" />
+      <text x="36" y="70" class="font-sans" font-size="13.5" font-weight="600" fill="#f0f6fc">HTML</text>
 
-      <g transform="translate(148, 119)">
-        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#8b949e" stroke-width="1.2" stroke-linejoin="round" />
-        <text x="19" y="11" class="font-mono" font-size="11" font-weight="600" fill="#8b949e">0</text>
+      <g transform="translate(154, 59)">
+        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#8b949e" stroke-width="1.3" stroke-linejoin="round" />
+        <text x="20" y="11" class="font-mono" font-size="13" font-weight="700" fill="#8b949e">0</text>
       </g>
 
-      <text x="350" y="130" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">2026-10-11</text>
+      <text x="394" y="70" text-anchor="end" class="font-mono" font-size="12.5" font-weight="500" fill="#8b949e">2026-10-11</text>
     </g>
-    <g transform="translate(804, 228)">
-      <rect width="368" height="148" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
-      <rect x="0" y="16" width="3" height="22" rx="1.5" fill="#30363d" />
+    <g transform="translate(448, 224)">
+      <rect width="412" height="88" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <rect x="0" y="14" width="3" height="22" rx="1.5" fill="#30363d" />
 
-      <!-- Repo Header -->
-      <g transform="translate(18, 20)">
-        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.3" />
-        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.1" />
+      <!-- Repo Name -->
+      <g transform="translate(18, 17)">
+        <rect x="0" y="1" width="11" height="13" rx="1.6" fill="none" stroke="#8b949e" stroke-width="1.4" />
+        <line x1="3" y1="1" x2="3" y2="14" stroke="#8b949e" stroke-width="1.2" />
       </g>
-      <text x="38" y="32" class="font-mono" font-size="13" font-weight="600" fill="#58a6ff">olx-dashboard</text>
-      <rect x="304" y="18" width="48" height="18" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
-      <text x="328" y="30" text-anchor="middle" class="font-mono" font-size="9" font-weight="600" fill="#8b949e">PUBLIC</text>
-
-      <!-- Description -->
-      <text x="18" y="66" class="font-sans" font-size="12" fill="#8b949e">Python repository (1.1 MB tracked)</text>
+      <text x="38" y="29" class="font-mono" font-size="15" font-weight="700" fill="#58a6ff">olx-dashboard</text>
+      
 
       <!-- Footer -->
-      <line x1="18" y1="108" x2="350" y2="108" stroke="#21262d" stroke-width="1" />
-      <circle cx="23" cy="126" r="4" fill="#3572A5" />
-      <text x="34" y="130" class="font-mono" font-size="11" fill="#f0f6fc">Python</text>
+      <line x1="18" y1="50" x2="394" y2="50" stroke="#21262d" stroke-width="1" />
+      <circle cx="24" cy="66" r="4.5" fill="#3572A5" />
+      <text x="36" y="70" class="font-sans" font-size="13.5" font-weight="600" fill="#f0f6fc">Python</text>
 
-      <g transform="translate(148, 119)">
-        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#8b949e" stroke-width="1.2" stroke-linejoin="round" />
-        <text x="19" y="11" class="font-mono" font-size="11" font-weight="600" fill="#8b949e">0</text>
+      <g transform="translate(154, 59)">
+        <polygon points="7,1 8.8,4.7 12.9,5.3 9.9,8.1 10.6,12.2 7,10.3 3.4,12.2 4.1,8.1 1.1,5.3 5.2,4.7" fill="none" stroke="#8b949e" stroke-width="1.3" stroke-linejoin="round" />
+        <text x="20" y="11" class="font-mono" font-size="13" font-weight="700" fill="#8b949e">0</text>
       </g>
 
-      <text x="350" y="130" text-anchor="end" class="font-mono" font-size="10.5" fill="#8b949e">2026-03-14</text>
+      <text x="394" y="70" text-anchor="end" class="font-mono" font-size="12.5" font-weight="500" fill="#8b949e">2026-03-14</text>
     </g>
   </g>
 
-  <rect x="0.5" y="0.5" width="1199" height="399" rx="10" fill="none" stroke="#30363d" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="879" height="331" rx="10" fill="none" stroke="#30363d" stroke-width="1" />
 </svg>
